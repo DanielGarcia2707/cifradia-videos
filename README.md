@@ -7,4 +7,6 @@ Videos de Cifradia (@cifradia.sas) para TikTok, publicados con Metricool.
   - `render.py`: base (armadillo, textos, burbujas de chat, cierre con logo).
   - `render2.py`: videos informativos (Excel, citas).
   - `meme1.py`: meme "Yo de vacaciones vs. mi WhatsApp".
+  - `meme2.py`: meme de cobros de fin de año.
+  - `meme3.py`: meme de inventario ("¿te queda en talla M?"), sin fundido al inicio para enganchar desde el cuadro 1.
 - `registro.csv`: cada publicación (fecha, tema, id de Metricool). Sirve para no pasar de 20 publicaciones al mes (plan gratis de Metricool) y no repetir temas.
