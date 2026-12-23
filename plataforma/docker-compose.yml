@@ -1,0 +1,62 @@
+# Todo el entorno local: docker compose up --build
+# API y Swagger: http://localhost:8000/docs  ·  MinIO (videos): http://localhost:9001
+
+x-backend: &backend
+  build: ./backend
+  env_file: .env
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_started
+
+services:
+  api:
+    <<: *backend
+    ports: ["8000:8000"]
+
+  worker:
+    <<: *backend
+    command: celery -A app.workers.celery_app worker -l info
+
+  beat:
+    <<: *backend
+    command: celery -A app.workers.celery_app beat -l info -s /tmp/celerybeat-schedule
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cifradia
+      POSTGRES_PASSWORD: cifradia
+      POSTGRES_DB: cifradia
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cifradia"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: cifradia
+      MINIO_ROOT_PASSWORD: cifradia123
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [minio:/data]
+
+  # Crea el bucket "videos" con lectura pública (Meta y TikTok descargan de ahí)
+  minio-init:
+    image: minio/mc
+    depends_on: [minio]
+    entrypoint: >
+      sh -c "until mc alias set local http://minio:9000 cifradia cifradia123; do sleep 2; done;
+             mc mb -p local/videos && mc anonymous set download local/videos"
+
+volumes:
+  pgdata:
+  minio:
