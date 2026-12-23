@@ -13,6 +13,7 @@ Videos de Cifradia (@cifradia.sas) para TikTok, publicados con Metricool.
   - `meme8.py`: meme del contador pidiendo todas las facturas del mes (galería del celular vs. asistente de IA que lee y organiza facturas).
   - `meme10.py`: meme del pedido que llega en 7 audios larguísimos (escucharlos a 2x anotando en papel vs. asistente de IA que deja el pedido escrito y anotado en el Excel).
   - `meme11.py`: meme de la página web vieja ("Feliz Navidad 2014") con óvalos y flecha rojos, y antes/después con una página nueva. Servicio: página web.
+  - `meme12.py`: meme del 24 de diciembre: todos compran a última hora y la página se cae (Error 503, "SE CAYÓ") vs. página desplegada en la nube. Formato: línea de tiempo con reloj (6:00 → 6:03 p. m.), fondo vino con nieve. Servicio: nube.
   - `noticia/news4.py`: noticia del estudio de JPMorganChase (IA y ventas de pymes). Sin fundido al inicio (el gancho se ve desde el cuadro 1); voz Speko (Dario, Cartesia) con tiempos en `words4.json`.
   - `noticia/news5.py`: noticia de Google Nano Banana 3 (edición de fotos por capas). Dibuja una "foto de producto" (taza) que se separa en capas, antes/después; voz Speko (Dario) con tiempos en `words5.json`.
   - `noticia/news6.py`: noticia del reporte de IA generativa de Google Analytics. Mockup propio del panel (cifras de EJEMPLO), conexión Search Console + Analytics, sello GRATIS y advertencia; fondo lila con acento morado; voz Speko (Dario) con tiempos en `words6.json`.
